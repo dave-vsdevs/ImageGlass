@@ -861,6 +861,7 @@ public class Lang
         new(LangId.Menu_MnuFrameNav, "Frame navigation"), // v7.5
         new(LangId.Menu_MnuHdrToneMapper, "HDR tone mapper"), // v10.0
         new(LangId.Menu_MnuProjector, "Projector"), // v10.0
+        new(LangId.Menu_MnuTagPanel, "Tag panel"), // v10.0
         new(LangId.Menu_MnuToolsSettings, "Tools settings…"),
 
         new(LangId.Menu_MnuLosslessCompression, "Magick.NET Lossless Compression"), // v9.1
@@ -1443,6 +1444,48 @@ public class Lang
         new(LangId.QuickSetup_ConfirmCloseProcess_Description, "All other running instances of ImageGlass will be closed before the settings are saved." ), //v10.0
 
         #endregion // Quick setup
+
+
+        #region MySQL tag panel
+        new(LangId.TagPanel_Title, "Tags"),
+        new(LangId.TagPanel_Source, "Source"),
+        new(LangId.TagPanel_Source_GoogleVision, "Google Vision"),
+        new(LangId.TagPanel_Source_Ollama, "Ollama"),
+        new(LangId.TagPanel_Source_Both, "Both"),
+        new(LangId.TagPanel_MatchAll, "All (AND)"),
+        new(LangId.TagPanel_MatchAny, "Any (OR)"),
+        new(LangId.TagPanel_MinScore, "Min score"),
+        new(LangId.TagPanel_Apply, "Show photos"),
+        new(LangId.TagPanel_Refresh, "Refresh"),
+        new(LangId.TagPanel_Settings, "Connection settings"),
+        new(LangId.TagPanel_CurrentPhoto, "Current photo"),
+        new(LangId.TagPanel_Caption, "Caption"),
+        new(LangId.TagPanel_NoPhoto, "No photo is open."),
+        new(LangId.TagPanel_NotInDatabase, "This photo is not in the tag database."),
+        new(LangId.TagPanel_OutsideMount, "This photo is outside the configured mount root."),
+        new(LangId.TagPanel_NeedCredentials, "Set the MySQL user and password in connection settings."),
+        new(LangId.TagPanel_Connecting, "Connecting…"),
+        new(LangId.TagPanel_Connected, "Connected."),
+        new(LangId.TagPanel_ConnectionFailed, "Could not connect to MySQL."),
+        new(LangId.TagPanel_OllamaMissing, "Ollama tags table is not available; Google Vision tags are shown."),
+        new(LangId.TagPanel_OllamaCaptionsMissing, "Ollama captions table is not available."),
+        new(LangId.TagPanel_MissingFiles, "{0} matched file(s) were not found on disk. Check the mount root."),
+        new(LangId.TagPanel_QueryCapped, "Showing {0} of {1} photos."),
+        new(LangId.TagPanel_NoMatches, "No photos match the selected tags."),
+        new(LangId.TagPanel_LoadedPhotos, "Loaded {0} photo(s)."),
+        new(LangId.TagPanel_Settings_Title, "Tag panel settings"),
+        new(LangId.TagPanel_Settings_Host, "Host"),
+        new(LangId.TagPanel_Settings_Port, "Port"),
+        new(LangId.TagPanel_Settings_Database, "Database"),
+        new(LangId.TagPanel_Settings_User, "User"),
+        new(LangId.TagPanel_Settings_Password, "Password"),
+        new(LangId.TagPanel_Settings_SharePrefix, "Share prefix"),
+        new(LangId.TagPanel_Settings_MountRoot, "Mount root"),
+        new(LangId.TagPanel_Settings_QueryLimit, "Query limit"),
+        new(LangId.TagPanel_Settings_TestConnection, "Test connection"),
+        new(LangId.TagPanel_Settings_TestOk, "Connection succeeded ({0})."),
+        new(LangId.TagPanel_Settings_TestFailed, "Connection failed: {0}"),
+        #endregion // MySQL tag panel
 
 
     ];

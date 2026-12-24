@@ -421,6 +421,7 @@ public enum LangId
     Menu_MnuFrameNav,
     Menu_MnuHdrToneMapper,
     Menu_MnuProjector,
+    Menu_MnuTagPanel,
     Menu_MnuToolsSettings,
 
     Menu_MnuLosslessCompression,
@@ -997,6 +998,47 @@ public enum LangId
     QuickSetup_ConfirmCloseProcess_Description,
     #endregion // Quick setup
 
+
+    #region MySQL tag panel
+    TagPanel_Title,
+    TagPanel_Source,
+    TagPanel_Source_GoogleVision,
+    TagPanel_Source_Ollama,
+    TagPanel_Source_Both,
+    TagPanel_MatchAll,
+    TagPanel_MatchAny,
+    TagPanel_MinScore,
+    TagPanel_Apply,
+    TagPanel_Refresh,
+    TagPanel_Settings,
+    TagPanel_CurrentPhoto,
+    TagPanel_Caption,
+    TagPanel_NoPhoto,
+    TagPanel_NotInDatabase,
+    TagPanel_OutsideMount,
+    TagPanel_NeedCredentials,
+    TagPanel_Connecting,
+    TagPanel_Connected,
+    TagPanel_ConnectionFailed,
+    TagPanel_OllamaMissing,
+    TagPanel_OllamaCaptionsMissing,
+    TagPanel_MissingFiles,
+    TagPanel_QueryCapped,
+    TagPanel_NoMatches,
+    TagPanel_LoadedPhotos,
+    TagPanel_Settings_Title,
+    TagPanel_Settings_Host,
+    TagPanel_Settings_Port,
+    TagPanel_Settings_Database,
+    TagPanel_Settings_User,
+    TagPanel_Settings_Password,
+    TagPanel_Settings_SharePrefix,
+    TagPanel_Settings_MountRoot,
+    TagPanel_Settings_QueryLimit,
+    TagPanel_Settings_TestConnection,
+    TagPanel_Settings_TestOk,
+    TagPanel_Settings_TestFailed,
+    #endregion // MySQL tag panel
 
 }
 

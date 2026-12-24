@@ -132,6 +132,7 @@ public partial class AppAPIProvider
         // Layout
         { API.IG_ToggleToolbar,         PhCommands.Create(IG_ToggleToolbar) },
         { API.IG_ToggleGallery,         PhCommands.Create(IG_ToggleGalleryAsync) },
+        { API.IG_ToggleTagPanel,        PhCommands.Create(IG_ToggleTagPanel) },
         { API.IG_ToggleCheckerboard,    PhCommands.Create(IG_ToggleCheckerboard) },
         { API.IG_ToggleWindowTopMost,   PhCommands.Create(IG_ToggleWindowTopMost) },
         { API.IG_SetBackgroundColor,    PhCommands.Create(IG_SetBackgroundColorAsync) },

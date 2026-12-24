@@ -87,6 +87,7 @@ public partial class MainWindowView : PhControl
     {
         // apply app layout from settings
         ApplyAppLayout();
+        UpdateTagPanelLayout();
 
         base.OnLoaded(e);
 
@@ -163,6 +164,7 @@ public partial class MainWindowView : PhControl
         base.OnSizeChanged(e);
 
         UpdateGalleryWidth();
+        UpdateTagPanelLayout();
     }
 
 
@@ -171,6 +173,10 @@ public partial class MainWindowView : PhControl
         if (e.PropertyName == nameof(Config.Layout))
         {
             ApplyAppLayout();
+        }
+        else if (e.PropertyName is nameof(Config.ShowTagPanel) or nameof(Config.TagPanelWidth))
+        {
+            UpdateTagPanelLayout();
         }
         else if (e.PropertyName == nameof(Config.EnableFileWatcher))
         {
@@ -530,6 +536,57 @@ public partial class MainWindowView : PhControl
 
         // save number of columns
         Core.Config.GalleryColumns = (uint)panelEl.ColumnsPerRow;
+    }
+
+
+    private void PART_TagPanelResizer_DragCompleted(object? sender, VectorEventArgs e)
+    {
+        if (PART_TagPanel.Bounds.Width >= 240)
+        {
+            Core.Config.TagPanelWidth = PART_TagPanel.Bounds.Width;
+        }
+    }
+
+
+    /// <summary>
+    /// Loads an explicit photo playlist (for example a tag-query result) into the viewer and gallery.
+    /// </summary>
+    public void LoadExplicitPhotoList(IReadOnlyList<string> filePaths, out int missingCount)
+    {
+        Core.FileSearchProvider.CancelSearching();
+        var initPhoto = Core.Photos.LoadExplicitFileList(filePaths, Core.Photos.CurrentFilePath, out missingCount);
+        AppAPIProvider.SetFileWatcher(false);
+
+        if (initPhoto is not null)
+        {
+            _ = ViewPhotoAsync(initPhoto);
+        }
+    }
+
+
+    /// <summary>
+    /// Shows or hides the MySQL tag side panel and applies its saved width.
+    /// </summary>
+    public void UpdateTagPanelLayout()
+    {
+        if (PART_RootLayout.ColumnDefinitions.Count < 3) return;
+
+        if (!Core.Config.ShowTagPanel)
+        {
+            PART_RootLayout.ColumnDefinitions[1].Width = new GridLength(0);
+            PART_RootLayout.ColumnDefinitions[2].Width = new GridLength(0);
+            PART_RootLayout.ColumnDefinitions[2].MinWidth = 0;
+            PART_TagPanelResizer.IsVisible = false;
+            PART_TagPanel.IsVisible = false;
+            return;
+        }
+
+        var width = Math.Clamp(Core.Config.TagPanelWidth, 240, Math.Max(240, Bounds.Width * 0.5));
+        PART_RootLayout.ColumnDefinitions[1].Width = new GridLength(5);
+        PART_RootLayout.ColumnDefinitions[2].Width = new GridLength(width);
+        PART_RootLayout.ColumnDefinitions[2].MinWidth = 240;
+        PART_TagPanelResizer.IsVisible = true;
+        PART_TagPanel.IsVisible = true;
     }
 
 

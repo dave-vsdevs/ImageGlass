@@ -111,6 +111,7 @@ public enum API
     // Menu > Layout
     IG_ToggleToolbar,
     IG_ToggleGallery,
+    IG_ToggleTagPanel,
     IG_ToggleCheckerboard,
     IG_ToggleWindowTopMost,
     IG_SetBackgroundColor,

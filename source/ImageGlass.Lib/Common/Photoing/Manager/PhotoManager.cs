@@ -34,6 +34,7 @@ public partial class PhotoManager : PhDisposable
     protected AvaloniaList<Photo> _items = [];
     protected readonly ConcurrentDictionary<string, int> _dict = new(StringComparer.OrdinalIgnoreCase);
     protected readonly Lock _lock = new();
+    private InterlockedBool _isPlaylistMode;
 
 
 
@@ -66,6 +67,12 @@ public partial class PhotoManager : PhDisposable
     /// Gets, sets the distinct directories list.
     /// </summary>
     public List<string> DistinctDirs { get; set; } = [];
+
+
+    /// <summary>
+    /// Gets whether the current list is an explicit playlist (tag query) rather than a folder scan.
+    /// </summary>
+    public bool IsPlaylistMode => _isPlaylistMode.Value;
 
     #endregion // Public Properties
 

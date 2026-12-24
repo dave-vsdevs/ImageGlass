@@ -36,6 +36,7 @@ public enum ConfigId
     ShowGallery,
     ShowGalleryInFullscreen,
     ShowGalleryFileName,
+    ShowTagPanel,
     ShowAppIcon,
     EnableMainWindowMaximized,
     EnableSettingsWindowMaximized,
@@ -107,6 +108,7 @@ public enum ConfigId
     PreviewMinWidth,
     PreviewMinHeight,
     CheckerboardSize,
+    TagPanelWidth,
 
     #endregion // Number settings
 

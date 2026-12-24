@@ -98,6 +98,15 @@ public partial class Config : PhReactive
     }
 
     /// <summary>
+    /// Gets, sets visibility of the MySQL tag panel.
+    /// </summary>
+    public bool ShowTagPanel
+    {
+        get => Get(ConfigId.ShowTagPanel, false);
+        set => Set(ConfigId.ShowTagPanel, value);
+    }
+
+    /// <summary>
     /// Gets, sets value of visibility of app icon
     /// </summary>
     public bool ShowAppIcon
@@ -696,6 +705,15 @@ public partial class Config : PhReactive
     {
         get => Get(ConfigId.CheckerboardSize, 10u);
         set => Set(ConfigId.CheckerboardSize, value);
+    }
+
+    /// <summary>
+    /// Gets, sets the width of the MySQL tag panel in pixels.
+    /// </summary>
+    public double TagPanelWidth
+    {
+        get => Get(ConfigId.TagPanelWidth, 320d);
+        set => Set(ConfigId.TagPanelWidth, value);
     }
 
     #endregion // Number items

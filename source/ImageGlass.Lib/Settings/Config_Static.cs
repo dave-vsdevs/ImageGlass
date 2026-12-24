@@ -274,6 +274,15 @@ public partial class Config
             ConfigBindingValue = "True",
             OnClick = new(LangId.Menu_MnuToggleGallery, API.IG_ToggleGallery),
         },
+        // toggle tag panel
+        new() {
+            Id = $"Btn_{nameof(IgThemeIcon.Tags)}",
+            Image = nameof(IgThemeIcon.Tags),
+            Text = Lang.KeysMap[LangId.Menu_MnuTagPanel],
+            ConfigBinding = nameof(Config.ShowTagPanel),
+            ConfigBindingValue = "True",
+            OnClick = new(LangId.Menu_MnuTagPanel, API.IG_ToggleTagPanel),
+        },
         // toggle checkerboard
         new() {
             Id = $"Btn_{nameof(IgThemeIcon.Checkerboard)}",
@@ -507,6 +516,14 @@ public partial class Config
             ConfigBinding = nameof(Config.ShowGallery),
             ConfigBindingValue = "True",
             OnClick = new(LangId.Menu_MnuToggleGallery, API.IG_ToggleGallery),
+        },
+        new() {
+            Id = $"Btn_{nameof(IgThemeIcon.Tags)}",
+            Image = nameof(IgThemeIcon.Tags),
+            Text = Lang.KeysMap[LangId.Menu_MnuTagPanel],
+            ConfigBinding = nameof(Config.ShowTagPanel),
+            ConfigBindingValue = "True",
+            OnClick = new(LangId.Menu_MnuTagPanel, API.IG_ToggleTagPanel),
         },
         new() {
             Id = $"Btn_{nameof(IgThemeIcon.Checkerboard)}",

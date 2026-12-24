@@ -1031,7 +1031,9 @@ public partial class AppAPIProvider
 
         // jumping to a sibling folder at the boundary takes precedence over loop-back (not in slideshow),
         // so detect the true boundary first by disabling loop-back for the probe
-        var autoSwitchDir = Core.Config.EnableAutoSwitchSiblingDir && !Core.Config.EnableSlideshow;
+        var autoSwitchDir = Core.Config.EnableAutoSwitchSiblingDir
+            && !Core.Config.EnableSlideshow
+            && !Core.Photos.IsPlaylistMode;
 
         var reachedBoundary = !Core.Photos.GetByStep(step, autoSwitchDir ? false : canLoopBack, out var photo);
         if (reachedBoundary && autoSwitchDir)
@@ -1642,6 +1644,8 @@ public partial class AppAPIProvider
     /// </summary>
     public static void IG_ReloadList()
     {
+        if (Core.Photos.IsPlaylistMode) return;
+
         App.MainWindow.PART_MainView.PrepareLoadPhotoList(Core.Photos.DistinctDirs,
             Core.Photos.CurrentFilePath, disposeForegroundShell: false, reloadInitPhoto: false);
     }
@@ -3016,6 +3020,27 @@ public partial class AppAPIProvider
 
 
     /// <summary>
+    /// Toggles visibility of the MySQL tag panel.
+    /// </summary>
+    public static void IG_ToggleTagPanel(string? boolStr = null)
+    {
+        var enabled = BHelper.ConvertStringToBool(boolStr);
+        IG_ToggleTagPanel(enabled);
+    }
+
+
+    /// <summary>
+    /// Toggles visibility of the MySQL tag panel.
+    /// </summary>
+    public static void IG_ToggleTagPanel(bool? enabled = null)
+    {
+        enabled ??= !Core.Config.ShowTagPanel;
+        Core.Config.ShowTagPanel = enabled.Value;
+        App.MainWindow.PART_MainView.UpdateTagPanelLayout();
+    }
+
+
+    /// <summary>
     /// Toggles the viewer's checkerboard mode.
     /// </summary>
     public static void IG_ToggleCheckerboard(string? mode = null)
@@ -3695,6 +3720,12 @@ public partial class AppAPIProvider
     {
         // file watcher is a Pro feature
         if (enabled && !Core.IsProEnabled) enabled = false;
+
+        if (enabled && Core.Photos.IsPlaylistMode)
+        {
+            Core.Photos.StopFileWatcher();
+            return;
+        }
 
         if (enabled)
         {

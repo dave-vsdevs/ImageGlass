@@ -15,7 +15,9 @@
     x:DataType="vm:MainWindowViewModel"
     x:Name="Root">
 
-    <Grid x:Name="PART_Layout" RowDefinitions="Auto, *, Auto, Auto">
+    <Grid x:Name="PART_RootLayout" ColumnDefinitions="*, Auto, Auto">
+
+    <Grid x:Name="PART_Layout" Grid.Column="0" RowDefinitions="Auto, *, Auto, Auto">
 
         <!--  Toolbar  -->
         <ui:ToolbarControl
@@ -90,6 +92,25 @@
             Focusable="False"
             IsVisible="False"
             ResizeDirection="Columns" />
+
+    </Grid>
+
+
+        <ui:PhGridSplitter
+            x:Name="PART_TagPanelResizer"
+            Grid.Column="1"
+            CornerRadius="1"
+            DragCompleted="PART_TagPanelResizer_DragCompleted"
+            Focusable="False"
+            IsVisible="False"
+            ResizeDirection="Columns" />
+
+        <tool:MysqlTagPanelControl
+            x:Name="PART_TagPanel"
+            Grid.Column="2"
+            Background="{DynamicResource IG_ThemeToolbarBackgroundBrush}"
+            IsContentVisible="{CompiledBinding ShowTagPanel, Source={x:Static cm:Core.Config}}"
+            ZIndex="85" />
 
     </Grid>
 

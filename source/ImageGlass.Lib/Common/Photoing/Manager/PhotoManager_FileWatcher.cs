@@ -209,6 +209,7 @@ public partial class PhotoManager
 
     private void FileWatcher_OnCreated(object? sender, FileChangedEvent e)
     {
+        if (IsPlaylistMode) return;
         if (!IsSupportedFile(e.FullPath)) return;
         if (IsExcludedFile(e.FullPath)) return;
         if (IndexOf(e.FullPath) >= 0) return;
@@ -233,6 +234,7 @@ public partial class PhotoManager
         // if the file is not in our list, treat it as a new file
         if (IndexOf(e.FullPath) < 0)
         {
+            if (IsPlaylistMode) return;
             if (IsExcludedFile(e.FullPath)) return;
 
             _pendingAdds.Enqueue(e.FullPath);
@@ -324,6 +326,7 @@ public partial class PhotoManager
         // A debounced callback can outlive the search provider during shutdown.
         var searchProvider = Core.FileSearchProvider;
         if (searchProvider is null || IsDisposed) return;
+        if (IsPlaylistMode) return;
 
         // drain queue into a HashSet for O(1) dedup
         var newFilesSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
