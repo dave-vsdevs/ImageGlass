@@ -56,6 +56,7 @@ public enum IgThemeIcon
     ScaleToHeight,
     ScaleToWidth,
     Slideshow,
+    Tags,
     ViewFirstImage,
     ViewLastImage,
     ViewNextImage,

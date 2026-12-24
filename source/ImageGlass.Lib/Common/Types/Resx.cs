@@ -357,6 +357,7 @@ public enum ResxIconId
     IconToolProjector,
     IconToolImageResizer,
     IconToolLosslessCompression,
+    IconToolTagPanel,
 }
 
 

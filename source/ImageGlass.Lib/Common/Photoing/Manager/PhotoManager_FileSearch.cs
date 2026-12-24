@@ -84,6 +84,7 @@ public partial class PhotoManager
     {
         // 1. stop any ongoing search
         Core.FileSearchProvider.CancelSearching();
+        SetPlaylistMode(false);
 
         // enumeration emits absolute paths; inputs must match or the init photo never resolves
         var absPaths = paths.Select(BHelper.ResolvePath).ToList();

@@ -523,6 +523,12 @@
                                         LangKey="Menu_MnuProjector" />
                                     <ui:PhMenuItem
                                         Click="MainMenuItem_Click"
+                                        IsChecked="{CompiledBinding Config.ShowTagPanel}"
+                                        IconData="{StaticResource IconToolTagPanel}"
+                                        LangKey="Menu_MnuTagPanel"
+                                        ToggleType="CheckBox" />
+                                    <ui:PhMenuItem
+                                        Click="MainMenuItem_Click"
                                         IconData="{StaticResource IconToolImageResizer}"
                                         LangKey="Menu_MnuResizeTool" />
                                     <ui:PhMenuItem
